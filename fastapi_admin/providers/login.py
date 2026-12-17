@@ -48,6 +48,7 @@ class UsernamePasswordProvider(Provider):
         request: Request,
     ):
         return templates.TemplateResponse(
+            request,
             self.template,
             context={
                 "request": request,
@@ -85,6 +86,7 @@ class UsernamePasswordProvider(Provider):
         admin = await self.admin_model.get_or_none(username=username)
         if not admin or not check_password(password, admin.password):
             return templates.TemplateResponse(
+                request,
                 self.template,
                 status_code=HTTP_401_UNAUTHORIZED,
                 context={"request": request, "error": _("login_failed")},
@@ -142,7 +144,7 @@ class UsernamePasswordProvider(Provider):
         exists = await self.admin_model.all().limit(1).exists()
         if exists:
             return self.redirect_login(request)
-        return templates.TemplateResponse("init.html", context={"request": request})
+        return templates.TemplateResponse(request, "init.html", context={"request": request})
 
     async def init(
         self,
@@ -157,6 +159,7 @@ class UsernamePasswordProvider(Provider):
         username = form.get("username")
         if password != confirm_password:
             return templates.TemplateResponse(
+                request,
                 "init.html",
                 context={"request": request, "error": _("confirm_password_different")},
             )
@@ -175,6 +178,7 @@ class UsernamePasswordProvider(Provider):
         resources=Depends(get_resources),
     ):
         return templates.TemplateResponse(
+            request,
             "providers/login/password.html",
             context={
                 "request": request,
@@ -198,6 +202,7 @@ class UsernamePasswordProvider(Provider):
             error = _("new_password_different")
         if error:
             return templates.TemplateResponse(
+                request,
                 "password.html",
                 context={"request": request, "resources": resources, "error": error},
             )

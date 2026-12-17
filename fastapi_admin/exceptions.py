@@ -38,6 +38,7 @@ class FileExtNotAllowed(ServerHTTPException):
 
 async def server_error_exception(request: Request, exc: HTTPException):
     return templates.TemplateResponse(
+        request,
         "errors/500.html",
         status_code=HTTP_500_INTERNAL_SERVER_ERROR,
         context={"request": request},
@@ -46,17 +47,20 @@ async def server_error_exception(request: Request, exc: HTTPException):
 
 async def not_found_error_exception(request: Request, exc: HTTPException):
     return templates.TemplateResponse(
+        request,
         "errors/404.html", status_code=exc.status_code, context={"request": request}
     )
 
 
 async def forbidden_error_exception(request: Request, exc: HTTPException):
     return templates.TemplateResponse(
+        request,
         "errors/403.html", status_code=exc.status_code, context={"request": request}
     )
 
 
 async def unauthorized_error_exception(request: Request, exc: HTTPException):
     return templates.TemplateResponse(
+        request,
         "errors/401.html", status_code=exc.status_code, context={"request": request}
     )

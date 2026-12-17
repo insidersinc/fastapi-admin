@@ -15,6 +15,7 @@ async def home(
     resources=Depends(get_resources),
 ):
     return templates.TemplateResponse(
+        request,
         "dashboard.html",
         context={
             "request": request,
