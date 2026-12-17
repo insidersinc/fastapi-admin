@@ -84,11 +84,13 @@ async def list_view(
     }
     try:
         return templates.TemplateResponse(
+            request,
             f"{resource}/list.html",
             context=context,
         )
     except TemplateNotFound:
         return templates.TemplateResponse(
+            request,
             "list.html",
             context=context,
         )
@@ -142,11 +144,13 @@ async def update(
         }
         try:
             return templates.TemplateResponse(
+                request,
                 f"{resource}/update.html",
                 context=context,
             )
         except TemplateNotFound:
             return templates.TemplateResponse(
+                request,
                 "update.html",
                 context=context,
             )
@@ -177,11 +181,13 @@ async def update_view(
     }
     try:
         return templates.TemplateResponse(
+            request,
             f"{resource}/update.html",
             context=context,
         )
     except TemplateNotFound:
         return templates.TemplateResponse(
+            request,
             "update.html",
             context=context,
         )
@@ -207,11 +213,13 @@ async def create_view(
     }
     try:
         return templates.TemplateResponse(
+            request,
             f"{resource}/create.html",
             context=context,
         )
     except TemplateNotFound:
         return templates.TemplateResponse(
+            request,
             "create.html",
             context=context,
         )
@@ -247,11 +255,13 @@ async def create(
     }
     try:
         return templates.TemplateResponse(
+            request,
             f"{resource}/create.html",
             context=context,
         )
     except TemplateNotFound:
         return templates.TemplateResponse(
+            request,
             "create.html",
             context=context,
         )
